@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product</title>
+</head>
+<body>
+    <h1>Edit Product</h1>
+    <form action="/Myapp/" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div>
+            <label for="product_name">Product Name:</label>
+            <input type="text" id="product_name" name="product_name" value="{{ product.product_name }}" required>
+        </div>
+        <br>
+        <div>
+            <label for="category">Category:</label>
+            <select id="category" name="category" required>
+                {% for category in categories %}
+                <option value="{{ category.id }}" {% if category.id == product.category_id %}selected{% endif %}>{{ category.category }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <br>
+        <div>
+            <label for="price">Price:</label>
+            <input type="number" id="price" name="price" value="{{ product.price }}" required>
+        </div>
+        <br>
+        <div>
+            <label for="product_img">Product Image:</label>
+            <input type="file" id="product_img" name="product_img" accept="image/*">
+            {% if product.product_img %}
+            <p>Current image: <img src="{{ product.product_img.url }}" alt="Current product image" style="max-width: 100px;"></p>
+            {% endif %}
+        </div>
+        <br>
+        <div>
+            <label for="product_quantity">Quantity:</label>
+            <input type="number" id="product_quantity" name="product" value="{{ product.product }}" required>
+        </div>
+        <br>
+        <input type="submit" value="Update Product">
+    </form>
+</body>
+</html>

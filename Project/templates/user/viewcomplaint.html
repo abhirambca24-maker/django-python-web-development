@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <th>Complaint Title</th>
+            <th>Complaint Description</th>
+            <th>Complaint Category</th>
+            <th>Complaint Status</th>
+        </tr>
+        {% for complaint in complaints %}
+        <tr>
+            <td>{{ complaint.title }}</td>
+            <td>{{ complaint.description }}</td>
+            <td>{{ complaint.category.name }}</td>
+            <td>{{ complaint.status }}</td>
+            <td><a href="/admin/resolvecomplaint/{{ complaint.id }}">View Details</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

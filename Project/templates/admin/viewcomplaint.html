@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>viewcomplaint</title>
+
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <th>Complaint ID</th>
+            <th>Complaint Title</th>
+            <th>Complaint Description</th>
+            <th>Action</th>
+        </tr>
+        {% for complaint in complaints %}
+        <tr>
+            <td>{{ complaint.id }}</td>
+            <td>{{ complaint.title }}</td>
+            <td>{{ complaint.description }}</td>
+            <td><a href="/admin/sendreplay/{{ complaint.id }}">Send Replay</a></td>
+        </tr>
+        {% endfor %}
+    </tables>
+</body>
+</html>
